@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nell'anno di Pasquino</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Georgia', serif; 
+            background: #eef3f1;
+            color: #243028;
+            overflow-x: hidden;
+        }
+        
+        /* === NAVIGATION BAR === */
+        #navbar {
+            background: linear-gradient(135deg, #18231d 0%, #31453a 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        #navbar h1 {
+            font-size: 1.5em;
+            color: #f2d28c;
+        }
+        
+        #nav-buttons button {
+            background: rgba(159, 45, 58, 0.88);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-left: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        #nav-buttons button:hover {
+            background: #9f2d3a;
+            transform: translateY(-2px);
+        }
+        
+        /* === VIEWS === */
+        .view {
+            display: none;
+        }
+        
+        .view.active {
+            display: block;
+        }
+        
+        /* === HOME VIEW (Selezione Itinerario) === */
+        #home-view {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        #home-view h2 {
+            text-align: center;
+            color: #18231d;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+        
+        #home-view .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+        
+        .itinerari-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .itinerario-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .itinerario-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .card-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #9f2d3a;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        .card-content h3 {
+            color: #18231d;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .card-subtitle {
+            color: #7f8c8d;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .card-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .card-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        .card-extra-info {
+            margin: 20px 0;
+            padding-top: 18px;
+            border-top: 1px solid #ecf0f1;
+        }
+
+        .card-extra-info h4 {
+            color: #18231d;
+            font-size: 1.08em;
+            margin-bottom: 12px;
+        }
+
+        .info-utili-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px 22px;
+        }
+
+        .info-utili-group {
+            border-left: 3px solid #c9962f;
+            padding-left: 12px;
+        }
+
+        .info-utili-group strong {
+            display: block;
+            color: #18231d;
+            margin-bottom: 6px;
+        }
+
+        .info-utili-group ul {
+            margin: 0;
+            padding-left: 18px;
+            color: #46524a;
+            line-height: 1.45;
+        }
+
+        .info-utili-group li {
+            margin-bottom: 6px;
+        }
+
+        .info-utili-group p {
+            color: #46524a;
+            line-height: 1.5;
+            margin: 0;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #9f2d3a;
+        }
+        
+        .stat-label {
+            font-size: 0.85em;
+            color: #7f8c8d;
+        }
+        
+        .card-button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #9f2d3a 0%, #76212b 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .card-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(159, 45, 58, 0.35);
+        }
+        
+        /* === ITINERARY VIEW === */
+        #itinerary-view {
+            display: flex;
+            height: calc(100vh - 60px);
+        }
+        
+        /* Timeline Sidebar */
+        #timeline-sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #18231d 0%, #31453a 100%);
+            color: white;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+        }
+        
+        #timeline-title {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+            color: #f2d28c;
+        }
+        
+        #progress-bar {
+            background: rgba(255,255,255,0.1);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        #progress-fill {
+            background: #c9962f;
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .timeline-item {
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .timeline-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .timeline-item.completed {
+            border-left-color: #2ecc71;
+            background: rgba(46, 204, 113, 0.1);
+        }
+        
+        .timeline-item.current {
+            border-left-color: #c9962f;
+            background: rgba(201, 150, 47, 0.2);
+        }
+        
+        .timeline-item.upcoming {
+            border-left-color: #95a5a6;
+            opacity: 0.6;
+        }
+        
+        .timeline-icon {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+        
+        .timeline-time {
+            font-size: 0.85em;
+            color: #f39c12;
+            font-weight: bold;
+        }
+        
+        .timeline-name {
+            font-size: 1em;
+            margin-top: 5px;
+        }
+        
+        .timeline-duration {
+            font-size: 0.8em;
+            color: #bdc3c7;
+            margin-top: 3px;
+        }
+        
+        /* Main Content */
+        #itinerary-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        #map-container {
+            flex: 1;
+            position: relative;
+        }
+        
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Dettagli Tappa */
+        #tappa-details {
+            height: 40%;
+            background: white;
+            padding: 30px;
+            overflow-y: auto;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+        }
+        
+        #tappa-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        #tappa-numero {
+            font-size: 3em;
+            color: #9f2d3a;
+            font-weight: bold;
+        }
+        
+        #tappa-nome {
+            flex: 1;
+            margin: 0 20px;
+        }
+        
+        #tappa-nome h2 {
+            color: #18231d;
+            font-size: 1.8em;
+        }
+        
+        #tappa-orario {
+            text-align: right;
+        }
+        
+        #tappa-orario .time {
+            font-size: 1.5em;
+            color: #9f2d3a;
+            font-weight: bold;
+        }
+        
+        #tappa-orario .moment {
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+        
+        /* Esperienza Culturale */
+        .esperienza-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #177d72;
+        }
+        
+        .esperienza-section h3 {
+            color: #177d72;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Audio Player */
+        .music-player {
+            background: linear-gradient(135deg, #9f2d3a 0%, #76212b 100%);
+            padding: 20px;
+            border-radius: 8px;
+            color: white;
+            margin: 20px 0;
+        }
+        
+        .music-player h4 {
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .music-player audio {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        
+        .music-description {
+            font-size: 0.9em;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .cinema-box,
+        .statua-box,
+        .context-box,
+        .info-box {
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        .cinema-box {
+            background: #fff7f2;
+            border-left: 4px solid #9f2d3a;
+        }
+
+        .statua-box {
+            background: #f3f7ef;
+            border-left: 4px solid #657a38;
+        }
+
+        .context-box {
+            background: #f8f6ef;
+            border-left: 4px solid #c9962f;
+        }
+
+        .info-box {
+            background: #f4f4f8;
+            border-left: 4px solid #5d5572;
+        }
+
+        .cinema-box h3,
+        .statua-box h3,
+        .context-box h3,
+        .info-box h3 {
+            color: #18231d;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-chip {
+            display: inline-block;
+            margin: 6px 6px 0 0;
+            padding: 5px 9px;
+            border-radius: 6px;
+            background: rgba(36, 48, 40, 0.08);
+            color: #243028;
+            font-size: 0.9em;
+        }
+
+        .epigramma {
+            margin-top: 12px;
+            padding: 14px;
+            background: rgba(255,255,255,0.78);
+            border-radius: 8px;
+            font-style: italic;
+            color: #414a44;
+        }
+        
+        /* Citazione Letteraria */
+        .citazione-box {
+            background: #fff9e6;
+            border-left: 4px solid #f39c12;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .citazione-text {
+            font-size: 1.1em;
+            font-style: italic;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 10px;
+        }
+        
+        .citazione-author {
+            text-align: right;
+            color: #7f8c8d;
+            font-size: 0.95em;
+        }
+        
+        /* Atmosfera */
+        .atmosfera-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .atmosfera-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .atmosfera-item .icon {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+        
+        .atmosfera-item .label {
+            font-size: 0.85em;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+        
+        .atmosfera-item .value {
+            font-weight: bold;
+            color: #18231d;
+        }
+        
+        /* Navigation Buttons */
+        #tappa-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+        
+        .nav-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn.prev {
+            background: #95a5a6;
+            color: white;
+        }
+        
+        .nav-btn.prev:hover {
+            background: #7f8c8d;
+        }
+        
+        .nav-btn.next {
+            background: #9f2d3a;
+            color: white;
+        }
+        
+        .nav-btn.next:hover {
+            background: #76212b;
+            transform: translateX(5px);
+        }
+        
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .map-marker {
+            background: transparent;
+            border: none;
+        }
+
+        .marker-pin {
+            width: 44px;
+            height: 48px;
+            border-radius: 8px 8px 8px 0;
+            transform: rotate(-45deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+            border: 2px solid white;
+            position: relative;
+        }
+
+        .marker-pin span {
+            transform: rotate(45deg);
+            display: block;
+            line-height: 1;
+        }
+
+        .marker-pin .marker-number {
+            position: absolute;
+            right: -8px;
+            bottom: 2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: white;
+            color: #18231d;
+            font-size: 0.7em;
+            font-weight: bold;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(0,0,0,0.16);
+        }
+
+        .marker-potere { background: #5d5572; }
+        .marker-cinema { background: #9f2d3a; }
+        .marker-giustizia { background: #3d606e; }
+        .marker-statua { background: #657a38; }
+        .marker-fontana { background: #177d72; }
+        .marker-pausa { background: #c9962f; }
+        .marker-finale { background: #4a2f35; }
+        .marker-default { background: #c9962f; }
+        
+        /* Scrollbar */
+        #timeline-sidebar::-webkit-scrollbar,
+        #tappa-details::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        #timeline-sidebar::-webkit-scrollbar-track,
+        #tappa-details::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1);
+        }
+        
+        #timeline-sidebar::-webkit-scrollbar-thumb,
+        #tappa-details::-webkit-scrollbar-thumb {
+            background: rgba(159, 45, 58, 0.55);
+            border-radius: 4px;
+        }
+
+        /* === CHATBOT === */
+        #chatbot {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 2000;
+            font-family: Georgia, serif;
+        }
+
+        #chat-toggle {
+            width: 62px;
+            height: 62px;
+            border: none;
+            border-radius: 50%;
+            background: #9f2d3a;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+            transition: transform 0.2s, background 0.2s;
+            display: grid;
+            place-items: center;
+        }
+
+        #chat-toggle svg {
+            width: 34px;
+            height: 34px;
+            fill: currentColor;
+            display: block;
+        }
+
+        #chat-toggle:hover {
+            background: #76212b;
+            transform: translateY(-2px);
+        }
+
+        #chat-window {
+            position: absolute;
+            right: 0;
+            bottom: 78px;
+            width: min(360px, calc(100vw - 28px));
+            height: min(560px, calc(100vh - 110px));
+            background: #fffdf8;
+            border: 1px solid rgba(24,35,29,0.14);
+            border-radius: 8px;
+            box-shadow: 0 16px 42px rgba(0,0,0,0.28);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        #chat-window.open {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #18231d 0%, #31453a 100%);
+            color: white;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .chat-title {
+            font-weight: bold;
+            color: #f2d28c;
+        }
+
+        .chat-close {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            color: white;
+            font-size: 1.2em;
+            cursor: pointer;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            background: #f7f3ea;
+        }
+
+        .chat-message {
+            max-width: 86%;
+            margin-bottom: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            line-height: 1.45;
+            font-size: 0.95em;
+            white-space: pre-wrap;
+        }
+
+        .chat-message.bot {
+            background: white;
+            color: #243028;
+            border: 1px solid rgba(24,35,29,0.08);
+        }
+
+        .chat-message.user {
+            margin-left: auto;
+            background: #9f2d3a;
+            color: white;
+        }
+
+        .chat-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px 14px 0;
+            background: #fffdf8;
+        }
+
+        .chat-suggestions button {
+            border: 1px solid rgba(159,45,58,0.25);
+            background: #fff7f2;
+            color: #76212b;
+            border-radius: 8px;
+            padding: 7px 10px;
+            cursor: pointer;
+            font-size: 0.86em;
+        }
+
+        .chat-form {
+            display: flex;
+            gap: 8px;
+            padding: 12px;
+            background: #fffdf8;
+            border-top: 1px solid rgba(24,35,29,0.12);
+        }
+
+        #chat-input {
+            flex: 1;
+            min-width: 0;
+            border: 1px solid rgba(24,35,29,0.22);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font: inherit;
+        }
+
+        .chat-send {
+            border: none;
+            border-radius: 8px;
+            padding: 10px 14px;
+            background: #177d72;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            #itinerary-view {
+                flex-direction: column;
+            }
+            
+            #timeline-sidebar {
+                width: 100%;
+                height: 150px;
+                overflow-x: auto;
+                overflow-y: hidden;
+            }
+            
+            .itinerari-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #chatbot {
+                right: 14px;
+                bottom: 14px;
+            }
+
+            #chat-window {
+                bottom: 72px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <div id="navbar">
+        <h1>🏛️ Passeggiate Romane</h1>
+        <div id="nav-buttons">
+            <button onclick="showView('home')">Home</button>
+            <button id="back-to-itinerary-btn" onclick="showView('itinerary')" style="display:none;">Torna all'Itinerario</button>
+        </div>
+    </div>
+    
+    <!-- HOME VIEW: Selezione Itinerario -->
+    <div id="home-view" class="view active">
+        <h2>Nell'anno di Pasquino</h2>
+        <p class="subtitle">La Roma Papalina teocratica fra le statue parlanti nella narrazione cinematografica di Luigi Magni</p>
+        
+        <div id="itinerari-container" class="itinerari-grid">
+            <!-- Le card degli itinerari saranno generate dinamicamente -->
+        </div>
+    </div>
+    
+    <!-- ITINERARY VIEW: Visualizzazione Percorso -->
+    <div id="itinerary-view" class="view">
+        <!-- Timeline Sidebar -->
+        <div id="timeline-sidebar">
+            <div id="timeline-title">Timeline Itinerario</div>
+            <div id="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+            <div id="timeline-items">
+                <!-- Timeline items generati dinamicamente -->
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div id="itinerary-content">
+            <!-- Mappa -->
+            <div id="map-container">
+                <div id="map"></div>
+            </div>
+            
+            <!-- Dettagli Tappa -->
+            <div id="tappa-details">
+                <div id="tappa-header">
+                    <div id="tappa-numero"></div>
+                    <div id="tappa-nome">
+                        <h2></h2>
+                        <p class="descrizione-breve"></p>
+                    </div>
+                    <div id="tappa-orario">
+                        <div class="time"></div>
+                        <div class="moment"></div>
+                    </div>
+                </div>
+                
+                <div id="tappa-content">
+                    <!-- Contenuto dinamico -->
+                </div>
+                
+                <div id="tappa-navigation">
+                    <button class="nav-btn prev" onclick="previousTappa()">← Tappa Precedente</button>
+                    <button class="nav-btn next" onclick="nextTappa()">Tappa Successiva →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHATBOT -->
+    <div id="chatbot" aria-live="polite">
+        <div id="chat-window" aria-label="Chatbot Passeggiate Romane">
+            <div class="chat-header">
+                <div>
+                    <div class="chat-title">Pasquino</div>
+                    <small>Parla con la statua parlante di Roma</small>
+                </div>
+                <button class="chat-close" type="button" onclick="toggleChat(false)" aria-label="Chiudi chat">&times;</button>
+            </div>
+            <div id="chat-messages" class="chat-messages"></div>
+            <div class="chat-suggestions">
+                <button type="button" onclick="askSuggestion('Quanto dura il percorso?')">Durata</button>
+                <button type="button" onclick="askSuggestion('Quali sono le tappe?')">Tappe</button>
+                <button type="button" onclick="askSuggestion('Chi era Luigi Magni?')">Luigi Magni</button>
+            </div>
+            <form class="chat-form" onsubmit="sendChatMessage(event)">
+                <input id="chat-input" type="text" placeholder="Domanda a Pasquino..." autocomplete="off" aria-label="Messaggio chat">
+                <button class="chat-send" type="submit">Invia</button>
+            </form>
+        </div>
+        <button id="chat-toggle" type="button" onclick="toggleChat()" aria-label="Apri chat con Pasquino">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3C6.48 3 2 6.86 2 11.62c0 2.7 1.47 5.18 3.92 6.82l-.67 2.44a.85.85 0 0 0 1.18.99l3.1-1.48c.8.15 1.63.23 2.47.23 5.52 0 10-3.86 10-8.62S17.52 3 12 3Zm-4 10.1a1.35 1.35 0 1 1 0-2.7 1.35 1.35 0 0 1 0 2.7Zm4 0a1.35 1.35 0 1 1 0-2.7 1.35 1.35 0 0 1 0 2.7Zm4 0a1.35 1.35 0 1 1 0-2.7 1.35 1.35 0 0 1 0 2.7Z"></path>
+            </svg>
+        </button>
+    </div>
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // ========================================
+        // VARIABILI GLOBALI
+        // ========================================
+        let itinerariData = null;
+        let currentItinerario = null;
+        let currentTappaIndex = 0;
+        let map = null;
+        let markers = [];
+        let routeLine = null;
+        let chatStarted = false;
+        
+        // Icone momenti della giornata
+        const momentIcons = {
+            'alba': '🌅',
+            'mattino': '☀️',
+            'mezzogiorno': '🌞',
+            'pomeriggio': '🌤️',
+            'tardo_pomeriggio': '🌇',
+            'tramonto': '🌆',
+            'sera': '🌃',
+            'default': '📍',
+            'chiave': '🗝️'
+        };
+        
+        // ========================================
+        // INIZIALIZZAZIONE
+        // ========================================
+        async function init() {
+            console.log('🚀 Inizializzazione Passeggiate Romane...');
+            await loadItinerariData();
+            renderItinerariCards();
+            initChatbot();
+        }
+        
+        // ========================================
+        // CARICAMENTO DATI
+        // ========================================
+        async function loadItinerariData() {
+            try {
+                const response = await fetch('data.json', { cache: 'no-store' });
+                if (!response.ok) throw new Error();
+                
+                const data = await response.json();
+                itinerariData = data.itinerari;
+                console.log(`✅ Caricati ${itinerariData.length} itinerari`);
+            } catch (error) {
+                itinerariData = getEmbeddedItinerari();
+            }
+        }
+        
+        function getEmbeddedItinerari() {
+            // Versione semplificata embedded come fallback
+            return [{
+                id: "luigi_magni_statue_parlanti",
+                nome: "Nell'anno di Pasquino",
+                sottotitolo: "La Roma Papalina teocratica fra le statue parlanti nella narrazione cinematografica di Luigi Magni",
+                personaggio: { nome: "Luigi Magni", anni: "1928-2013" },
+                descrizione: "Un percorso a piedi di un'intera giornata che parte dal colle dell'Aventino, attraversa il cuore del centro storico seguendo la via delle Statue Parlanti e si conclude in Piazza del Popolo. La passeggiata ricalca i passi dei personaggi di Luigi Magni: dai luoghi del potere e della bellezza, passando per le voci ribelli della Congrega degli Arguti, fino al patibolo dove si consumava la tragica giustizia del Papa Re.",
+                durata_totale_ore: 10,
+                distanza_totale_km: 8.3,
+                tappe: [
+                    {
+                        numero: 1,
+                        nome: "Buco della serratura dell'ordine di Malta",
+                        coordinate: [41.8831,12.4782],
+                        orario_consigliato: "09:30",
+                        momento_giornata: "chiave",
+                        durata_visita_min: 25,
+                        descrizione_breve: "Un punto d'avvio raccolto sull'Aventino, con San Pietro incorniciata dalla serratura."
+                    }
+                ]
+            }];
+        }
+        
+        // ========================================
+        // RENDERING HOME
+        // ========================================
+        function renderInfoList(values) {
+            if (!Array.isArray(values) || values.length === 0) return '';
+            return `<ul>${values.map(value => `<li>${value}</li>`).join('')}</ul>`;
+        }
+
+        function renderInfoUtili(itinerario) {
+            const consigli = renderInfoList(itinerario.consigli_pratici);
+            const sconsigliato = renderInfoList(itinerario.sconsigliato);
+            const periodoConsigliato = itinerario.periodo_consigliato ? `<p>${itinerario.periodo_consigliato}</p>` : '';
+            const accessibilita = itinerario.accessibilita ? `<p>${itinerario.accessibilita}</p>` : '';
+
+            if (!consigli && !sconsigliato && !periodoConsigliato && !accessibilita) return '';
+
+            return `
+                <div class="card-extra-info">
+                    <h4>Info utili</h4>
+                    <div class="info-utili-grid">
+                        ${periodoConsigliato ? `<div class="info-utili-group"><strong>Periodo consigliato</strong>${periodoConsigliato}</div>` : ''}
+                        ${accessibilita ? `<div class="info-utili-group"><strong>Accessibilità</strong>${accessibilita}</div>` : ''}
+                        ${consigli ? `<div class="info-utili-group"><strong>Consigli pratici</strong>${consigli}</div>` : ''}
+                        ${sconsigliato ? `<div class="info-utili-group"><strong>Sconsigliato</strong>${sconsigliato}</div>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderItinerariCards() {
+            const container = document.getElementById('itinerari-container');
+            container.innerHTML = '';
+            
+            itinerariData.forEach(itinerario => {
+                const card = document.createElement('div');
+                card.className = 'itinerario-card';
+                card.onclick = () => startItinerario(itinerario.id);
+                
+                const cover = itinerario.immagine_copertina || 'https://images.unsplash.com/photo-1529260830199-42c24126f198?auto=format&fit=crop&w=900&q=80';
+                card.innerHTML = `
+                    <div class="card-image" style="background-image: linear-gradient(rgba(24,35,29,0.25), rgba(24,35,29,0.7)), url('${cover}')">
+                        <div class="card-badge">${itinerario.tema || 'Culturale'}</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>${itinerario.nome}</h3>
+                        
+                        <p class="card-subtitle">${itinerario.sottotitolo || ''}</p>
+                        <p class="card-description">${itinerario.descrizione}</p>
+                        
+                        <div class="card-stats">
+                            <div class="stat">
+                                <div class="stat-value">⏱️ ${itinerario.durata_totale_ore}h</div>
+                                <div class="stat-label">Durata</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">📍 ${itinerario.tappe.length}</div>
+                                <div class="stat-label">Tappe</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">🚶 ${itinerario.distanza_totale_km}km</div>
+                                <div class="stat-label">Distanza</div>
+                            </div>
+                        </div>
+
+                        ${renderInfoUtili(itinerario)}
+                        
+                        <button class="card-button">Inizia Passeggiata →</button>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+        
+        // ========================================
+        // START ITINERARIO
+        // ========================================
+        function startItinerario(itinerarioId) {
+            currentItinerario = itinerariData.find(it => it.id === itinerarioId);
+            if (!currentItinerario) return;
+            
+            currentTappaIndex = 0;
+            
+            showView('itinerary');
+            initMap();
+            renderTimeline();
+            loadTappa(0);
+        }
+        
+        // ========================================
+        // GESTIONE VIEWS
+        // ========================================
+        function showView(viewName) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(`${viewName}-view`).classList.add('active');
+            
+            const backBtn = document.getElementById('back-to-itinerary-btn');
+            backBtn.style.display = viewName === 'itinerary' ? 'inline-block' : 'none';
+        }
+        
+        // ========================================
+        // MAPPA
+        // ========================================
+        function initMap() {
+            if (map) map.remove();
+            
+            map = L.map('map').setView([41.9028, 12.4964], 13);
+            
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '© OpenStreetMap'
+            }).addTo(map);
+            
+            drawRoute();
+            addMarkers();
+        }
+        
+        function drawRoute() {
+            const coordinates = currentItinerario.tappe.map(t => t.coordinate);
+            const routeColor = currentItinerario.mappa_percorso?.colore_percorso || '#9f2d3a';
+            const routeStyle = currentItinerario.mappa_percorso?.stile_linea || 'solid';
+            
+            if (routeLine) map.removeLayer(routeLine);
+            
+            routeLine = L.polyline(coordinates, {
+                color: routeColor,
+                weight: 5,
+                opacity: 0.78,
+                dashArray: routeStyle === 'dashed' ? '10, 10' : null,
+                lineJoin: 'round'
+            }).addTo(map);
+            
+            map.fitBounds(routeLine.getBounds(), { padding: [50, 50] });
+        }
+        
+        function addMarkers() {
+            markers.forEach(m => map.removeLayer(m));
+            markers = [];
+            
+            currentItinerario.tappe.forEach((tappa, index) => {
+                const markerData = getMarkerData(tappa);
+                
+                const marker = L.marker(tappa.coordinate, {
+                    icon: L.divIcon({
+                        html: `
+                            <div class="marker-pin ${markerData.classe}">
+                                <span>${markerData.icona}</span>
+                                <span class="marker-number">${tappa.numero}</span>
+                            </div>
+                        `,
+                        className: 'map-marker',
+                        iconSize: [44, 48],
+                        iconAnchor: [22, 48],
+                        popupAnchor: [0, -42]
+                    })
+                }).addTo(map);
+                
+                marker.bindPopup(`<b>Tappa ${tappa.numero}</b><br>${tappa.nome}<br><small>${markerData.etichetta}</small>`);
+                marker.on('click', () => loadTappa(index));
+                
+                markers.push(marker);
+            });
+        }
+
+        function getMarkerData(tappa) {
+            const marker = tappa.marker || {};
+            return {
+                icona: marker.icona || momentIcons[tappa.momento_giornata] || momentIcons.default,
+                classe: marker.classe || 'marker-default',
+                etichetta: marker.etichetta || tappa.tipo_tappa || 'Tappa'
+            };
+        }
+        
+        // ========================================
+        // TIMELINE
+        // ========================================
+        function renderTimeline() {
+            const container = document.getElementById('timeline-items');
+            container.innerHTML = '';
+            
+            currentItinerario.tappe.forEach((tappa, index) => {
+                const item = document.createElement('div');
+                item.className = 'timeline-item';
+                
+                if (index < currentTappaIndex) item.classList.add('completed');
+                else if (index === currentTappaIndex) item.classList.add('current');
+                else item.classList.add('upcoming');
+                
+                item.onclick = () => loadTappa(index);
+                
+                item.innerHTML = `
+                    <div class="timeline-icon">${getMarkerData(tappa).icona}</div>
+                    <div class="timeline-time">${tappa.orario_consigliato}</div>
+                    <div class="timeline-name">${tappa.nome}</div>
+                    <div class="timeline-duration">${tappa.durata_visita_min} min</div>
+                `;
+                
+                container.appendChild(item);
+            });
+            
+            updateProgress();
+        }
+        
+        function updateProgress() {
+            const progress = ((currentTappaIndex + 1) / currentItinerario.tappe.length) * 100;
+            document.getElementById('progress-fill').style.width = `${progress}%`;
+        }
+        
+        // ========================================
+        // CARICA TAPPA
+        // ========================================
+        function loadTappa(index) {
+            currentTappaIndex = index;
+            const tappa = currentItinerario.tappe[index];
+            
+            // Header
+            document.getElementById('tappa-numero').textContent = `${tappa.numero}`;
+            document.querySelector('#tappa-nome h2').textContent = tappa.nome;
+            document.querySelector('#tappa-nome .descrizione-breve').textContent = tappa.descrizione_breve || '';
+            document.querySelector('#tappa-orario .time').textContent = tappa.orario_consigliato;
+            document.querySelector('#tappa-orario .moment').textContent = (tappa.momento_giornata || '').replace(/_/g, ' ');
+            
+            // Content
+            renderTappaContent(tappa);
+            
+            // Timeline
+            renderTimeline();
+            
+            // Mappa: centra su tappa corrente
+            map.setView(tappa.coordinate, 16, { animate: true });
+            markers[index].openPopup();
+            
+            // Buttons
+            document.querySelector('.nav-btn.prev').disabled = index === 0;
+            document.querySelector('.nav-btn.next').disabled = index === currentItinerario.tappe.length - 1;
+        }
+        
+        function renderTappaContent(tappa) {
+            const container = document.getElementById('tappa-content');
+            container.innerHTML = '';
+            
+            // Storia e Curiosità
+            if (tappa.storia || tappa.curiosita || tappa.indicazioni_arrivo) {
+                const storiaSec = document.createElement('div');
+                const storiaTitolo = tappa.tipo_tappa === 'pausa_pranzo'
+                    ? 'La cucina romana'
+                    : (tappa.numero === 1 ? 'Storia e Cinema' : 'Storia e Contesto');
+                storiaSec.className = 'esperienza-section';
+                storiaSec.innerHTML = `
+                    <h3>📜 ${storiaTitolo}</h3>
+                    ${tappa.storia ? `<p><strong>Storia:</strong> ${tappa.storia}</p>` : ''}
+                    ${tappa.curiosita ? `<p><strong>Curiosità:</strong> ${tappa.curiosita}</p>` : ''}
+                    ${tappa.indicazioni_arrivo ? `<p><strong>Come arrivare:</strong> ${tappa.indicazioni_arrivo}</p>` : ''}
+                `;
+                container.appendChild(storiaSec);
+            }
+            
+            // Esperienza Culturale
+            if (tappa.esperienza_culturale) {
+                const exp = tappa.esperienza_culturale;
+
+                // Cinema
+                if (exp.cinema) {
+                    const cinemaDiv = document.createElement('div');
+                    cinemaDiv.className = 'cinema-box';
+                    const filmChips = Array.isArray(exp.cinema.film_collegati)
+                        ? exp.cinema.film_collegati.map(film => `<span class="section-chip">${film}</span>`).join('')
+                        : '';
+                    cinemaDiv.innerHTML = `
+                        <h3>🎬 Cinema</h3>
+                        ${exp.cinema.titolo ? `<p><strong>Tema:</strong> ${exp.cinema.titolo}</p>` : ''}
+                        ${filmChips ? `<div>${filmChips}</div>` : ''}
+                        ${exp.cinema.descrizione ? `<p style="margin-top: 10px;">${exp.cinema.descrizione}</p>` : ''}
+                        ${exp.cinema.citazione ? `<div class="epigramma">“${exp.cinema.citazione}”</div>` : ''}
+                    `;
+                    container.appendChild(cinemaDiv);
+                }
+
+                // Statua parlante
+                if (exp.statua_parlante) {
+                    const statuaDiv = document.createElement('div');
+                    statuaDiv.className = 'statua-box';
+                    statuaDiv.innerHTML = `
+                        <h3>🗿 Statua Parlante</h3>
+                        ${exp.statua_parlante.nome_popolare ? `<p><strong>Nome:</strong> ${exp.statua_parlante.nome_popolare}</p>` : ''}
+                        ${exp.statua_parlante.tema ? `<p><strong>Tema:</strong> ${exp.statua_parlante.tema}</p>` : ''}
+                        ${exp.statua_parlante.descrizione ? `<p>${exp.statua_parlante.descrizione}</p>` : ''}
+                        ${exp.statua_parlante.epigramma ? `<div class="epigramma">“${exp.statua_parlante.epigramma}”</div>` : ''}
+                    `;
+                    container.appendChild(statuaDiv);
+                }
+
+                // Contesto storico
+                if (exp.contesto_storico) {
+                    const contextDiv = document.createElement('div');
+                    contextDiv.className = 'context-box';
+                    contextDiv.innerHTML = `
+                        <h3>⚖️ Contesto Storico</h3>
+                        ${exp.contesto_storico.periodo ? `<p><strong>Periodo:</strong> ${exp.contesto_storico.periodo}</p>` : ''}
+                        ${exp.contesto_storico.tema ? `<p><strong>Tema:</strong> ${exp.contesto_storico.tema}</p>` : ''}
+                        ${exp.contesto_storico.descrizione ? `<p>${exp.contesto_storico.descrizione}</p>` : ''}
+                    `;
+                    container.appendChild(contextDiv);
+                }
+                
+                // Musica
+                if (exp.musica) {
+                    const musicDiv = document.createElement('div');
+                    musicDiv.className = 'music-player';
+                    musicDiv.innerHTML = `
+                        <h4>🎵 ${exp.musica.movimento || 'Brano Musicale'}</h4>
+                        <audio controls>
+                            <source src="audio/${tappa.poi_id}.mp3" type="audio/mpeg">
+                            Il tuo browser non supporta l'audio.
+                        </audio>
+                        <div class="music-description">
+                            ${exp.musica.descrizione_musicale || ''}
+                        </div>
+                    `;
+                    container.appendChild(musicDiv);
+                }
+                
+                // Letteratura
+                if (exp.letteratura) {
+                    const litDiv = document.createElement('div');
+                    litDiv.className = 'citazione-box';
+                    litDiv.innerHTML = `
+                        <div class="citazione-text">"${exp.letteratura.citazione}"</div>
+                        <div class="citazione-author">— ${exp.letteratura.autore}, <em>${exp.letteratura.opera}</em> (${exp.letteratura.anno})</div>
+                    `;
+                    container.appendChild(litDiv);
+                }
+                
+                // Atmosfera
+                if (exp.atmosfera) {
+                    const atmDiv = document.createElement('div');
+                    atmDiv.className = 'esperienza-section';
+                    atmDiv.innerHTML = `
+                        <h3>🌤️ Atmosfera del Luogo</h3>
+                        <div class="atmosfera-grid">
+                            <div class="atmosfera-item">
+                                <div class="icon">💡</div>
+                                <div class="label">Luce</div>
+                                <div class="value">${exp.atmosfera.luce || 'N/A'}</div>
+                            </div>
+                            <div class="atmosfera-item">
+                                <div class="icon">🌡️</div>
+                                <div class="label">Temperatura percepita</div>
+                                <div class="value">${exp.atmosfera.temperatura_stimata || 'N/A'}</div>
+                            </div>
+                            <div class="atmosfera-item">
+                                <div class="icon">👥</div>
+                                <div class="label">Affollamento</div>
+                                <div class="value">${exp.atmosfera.affollamento || 'N/A'}</div>
+                            </div>
+                            <div class="atmosfera-item">
+                                <div class="icon">😌</div>
+                                <div class="label">Emozione</div>
+                                <div class="value">${exp.atmosfera.emozione_target || 'N/A'}</div>
+                            </div>
+                        </div>
+                        ${exp.atmosfera.consiglio_fotografico ? `<p style="margin-top: 15px;"><strong>📸 Fotografia:</strong> ${exp.atmosfera.consiglio_fotografico}</p>` : ''}
+                    `;
+                    container.appendChild(atmDiv);
+                }
+            }
+
+            if (tappa.metadata) {
+                const infoDiv = document.createElement('div');
+                infoDiv.className = 'info-box';
+                const servizi = Array.isArray(tappa.metadata.servizi) ? tappa.metadata.servizi.join(', ') : '';
+                infoDiv.innerHTML = `
+                    <h3>ℹ️ Informazioni Pratiche</h3>
+                    ${tappa.metadata.accessibilita ? `<p><strong>Accessibilità:</strong> ${tappa.metadata.accessibilita}</p>` : ''}
+                    ${tappa.metadata.orari_standard ? `<p><strong>Orari:</strong> ${tappa.metadata.orari_standard}</p>` : ''}
+                    ${servizi ? `<p><strong>Servizi:</strong> ${servizi}</p>` : ''}
+                `;
+                container.appendChild(infoDiv);
+            }
+        }
+
+        // ========================================
+        // CHATBOT
+        // ========================================
+        function initChatbot() {
+            if (chatStarted) return;
+            chatStarted = true;
+            addChatMessage('bot', 'Eccomi qua: so Pasquino, voce di pietra e lingua sciolta. Domandami del percorso, delle tappe, de Luigi Magni o della Roma papalina: te risponno io.');
+        }
+
+        function toggleChat(forceOpen) {
+            const chatWindow = document.getElementById('chat-window');
+            const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !chatWindow.classList.contains('open');
+            chatWindow.classList.toggle('open', shouldOpen);
+
+            if (shouldOpen) {
+                document.getElementById('chat-input').focus();
+            }
+        }
+
+        function askSuggestion(text) {
+            toggleChat(true);
+            document.getElementById('chat-input').value = text;
+            sendChatMessage();
+        }
+
+        function sendChatMessage(event) {
+            if (event) event.preventDefault();
+
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            addChatMessage('user', text);
+            input.value = '';
+
+            window.setTimeout(() => {
+                addChatMessage('bot', buildChatbotAnswer(text));
+            }, 250);
+        }
+
+        function addChatMessage(author, text) {
+            const messages = document.getElementById('chat-messages');
+            const message = document.createElement('div');
+            message.className = `chat-message ${author}`;
+            message.textContent = text;
+            messages.appendChild(message);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        function buildChatbotAnswer(question) {
+            const itinerario = currentItinerario || (itinerariData && itinerariData[0]);
+            if (!itinerario) return 'Aspetta un momento, sto ancora raccattanno le carte del percorso. Riprova tra poco.';
+
+            const normalizedQuestion = normalizeText(question);
+            const tappe = Array.isArray(itinerario.tappe) ? itinerario.tappe : [];
+
+            if (containsAny(normalizedQuestion, ['durata', 'quanto dura', 'ore', 'tempo'])) {
+                return `Te la dico chiara: ${itinerario.nome} dura circa ${itinerario.durata_totale_ore || '10'} ore e copre ${itinerario.distanza_totale_km || '8.3'} km. Scarpe comode, che Roma è bella e pure testarda.`;
+            }
+
+            if (containsAny(normalizedQuestion, ['distanza', 'km', 'chilometri'])) {
+                return `A piedi se fa: la distanza totale indicata è circa ${itinerario.distanza_totale_km || '8.3'} km. Tra sampietrini e piazze, ogni passo c'ha qualcosa da raccontà.`;
+            }
+
+            if (containsAny(normalizedQuestion, ['tappe', 'fermate', 'percorso', 'itinerario'])) {
+                return tappe.length
+                    ? `Le tappe sono:\n${tappe.map(tappa => `${tappa.numero}. ${tappa.nome} (${tappa.orario_consigliato || 'orario libero'})`).join('\n')}`
+                    : 'Non trovo ancora un elenco di tappe disponibile.';
+            }
+
+            if (containsAny(normalizedQuestion, ['luigi magni', 'magni', 'regista', 'cinema'])) {
+                const persona = itinerario.personaggio || {};
+                const opere = Array.isArray(persona.opere_correlate) ? `\nOpere collegate: ${persona.opere_correlate.join(', ')}.` : '';
+                return `${persona.nome || 'Luigi Magni'} (${persona.anni || '1928-2013'}) è il regista che qui me sta parecchio a cuore. ${persona.biografia_breve || 'Ha raccontato la Roma papalina con cinema, satira e memoria popolare.'}${opere}`;
+            }
+
+            if (containsAny(normalizedQuestion, ['consigli', 'pratico', 'pratici', 'scarpe', 'acqua'])) {
+                return Array.isArray(itinerario.consigli_pratici)
+                    ? `Consigli pratici:\n${itinerario.consigli_pratici.map(item => `- ${item}`).join('\n')}`
+                    : 'Porta scarpe comode, acqua e una mappa offline: il centro storico ha sampietrini, salite e vie strette.';
+            }
+
+            if (containsAny(normalizedQuestion, ['accessibilita', 'accessibile', 'disabili', 'sedia'])) {
+                return itinerario.accessibilita || 'Il percorso è prevalentemente pedonale, ma alcune zone hanno sampietrini, salite e pavimentazioni irregolari.';
+            }
+
+            if (containsAny(normalizedQuestion, ['periodo', 'stagione', 'quando andare', 'meteo'])) {
+                return itinerario.periodo_consigliato || 'Primavera e autunno sono i momenti più piacevoli per camminare nel centro storico.';
+            }
+
+            if (containsAny(normalizedQuestion, ['dove sono', 'tappa attuale', 'questa tappa', 'ora'])) {
+                if (!currentItinerario || !tappe[currentTappaIndex]) return 'Prima apri un itinerario, poi te dico io dove stai e che aria tira.';
+                const tappa = tappe[currentTappaIndex];
+                return `Adesso stai alla tappa ${tappa.numero}: ${tappa.nome}. ${tappa.descrizione_breve || ''}`;
+            }
+
+            const matchedTappa = findBestTappa(question, tappe);
+            if (matchedTappa) {
+                return describeTappa(matchedTappa);
+            }
+
+            return 'Ah, questa me la chiedi larga. Io, Pasquino, so parlare soprattutto de questo percorso: tappe, orari, durata, distanza, Luigi Magni, consigli pratici e accessibilità. Per farmi chiacchierare davvero de qualunque cosa bisogna attaccamme a un motore de intelligenza artificiale.';
+        }
+
+        function findBestTappa(question, tappe) {
+            const normalizedQuestion = normalizeText(question);
+            let bestMatch = null;
+            let bestScore = 0;
+
+            tappe.forEach(tappa => {
+                const searchableText = normalizeText([
+                    tappa.numero,
+                    tappa.nome,
+                    tappa.descrizione_breve,
+                    tappa.storia,
+                    tappa.curiosita,
+                    tappa.tipo_tappa
+                ].filter(Boolean).join(' '));
+
+                const words = normalizedQuestion.split(' ').filter(word => word.length > 3);
+                const score = words.reduce((total, word) => total + (searchableText.includes(word) ? 1 : 0), 0);
+
+                if (normalizedQuestion.includes(`tappa ${tappa.numero}`) || normalizedQuestion === String(tappa.numero)) {
+                    bestMatch = tappa;
+                    bestScore = 99;
+                } else if (score > bestScore) {
+                    bestMatch = tappa;
+                    bestScore = score;
+                }
+            });
+
+            return bestScore > 0 ? bestMatch : null;
+        }
+
+        function describeTappa(tappa) {
+            const parts = [
+                `Te racconto la tappa ${tappa.numero}: ${tappa.nome}`,
+                tappa.orario_consigliato ? `Orario consigliato: ${tappa.orario_consigliato}.` : '',
+                tappa.durata_visita_min ? `Durata visita: ${tappa.durata_visita_min} minuti.` : '',
+                tappa.descrizione_breve || '',
+                tappa.storia ? `Storia: ${tappa.storia}` : '',
+                tappa.curiosita ? `Curiosità: ${tappa.curiosita}` : '',
+                tappa.indicazioni_arrivo ? `Come arrivare: ${tappa.indicazioni_arrivo}` : ''
+            ];
+
+            return parts.filter(Boolean).join('\n');
+        }
+
+        function normalizeText(text) {
+            return String(text || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^\w\s]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function containsAny(text, terms) {
+            return terms.some(term => text.includes(normalizeText(term)));
+        }
+        
+        // ========================================
+        // NAVIGAZIONE TAPPE
+        // ========================================
+        function previousTappa() {
+            if (currentTappaIndex > 0) {
+                loadTappa(currentTappaIndex - 1);
+            }
+        }
+        
+        function nextTappa() {
+            if (currentTappaIndex < currentItinerario.tappe.length - 1) {
+                loadTappa(currentTappaIndex + 1);
+            }
+        }
+        
+        // ========================================
+        // AVVIO
+        // ========================================
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

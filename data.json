@@ -1,0 +1,653 @@
+{
+    "itinerari":  [
+                      {
+                          "id":  "luigi_magni_statue_parlanti",
+                          "nome":  "Nell'anno di Pasquino",
+                          "sottotitolo":  "La Roma Papalina teocratica fra le statue parlanti nella narrazione cinematografica di Luigi Magni",
+                          "descrizione":  "Un percorso a piedi di un'intera giornata che parte dal colle dell'Aventino, attraversa il cuore del centro storico seguendo la via delle Statue Parlanti e si conclude in Piazza del Popolo. La passeggiata ricalca i passi dei personaggi di Luigi Magni: dai luoghi del potere e della bellezza, passando per le voci ribelli della Congrega degli Arguti, fino al patibolo dove si consumava la tragica giustizia del Papa Re." ,
+                          "personaggio":  {
+                                              "nome":  "Luigi Magni",
+                                              "anni":  "1928-2013",
+                                              "professione":  "Regista e sceneggiatore",
+                                              "nazionalita":  "Italiana",
+                                              "biografia_breve":  "Nato a Roma il 21 marzo 1928 e morto nella stessa città il 27 ottobre 2013, Luigi Magni è stato uno dei registi e sceneggiatori italiani più originali nel raccontare la Roma papalina. Prima della regia lavorò a lungo come sceneggiatore, collaborando con autori della commedia all'italiana come Mario Monicelli, Carlo Lizzani e Luciano Salce e firmando anche la sceneggiatura di Rugantino nel 1962. Con Nell'anno del Signore, In nome del Papa Re e In nome del popolo sovrano costruì una trilogia sulla Roma del Papa Re, usando romanesco, satira popolare e anticlericalismo umano per raccontare il conflitto fra potere temporale e popolo.",
+                                              "opere_correlate":  [
+                                                                      "Nell'anno del Signore (1969)",
+                                                                      "In nome del Papa Re (1977)",
+                                                                      "In nome del popolo sovrano (1990)",
+                                                                      "Scipione detto anche l'Africano (1971)",
+                                                                      "La Tosca (1973)",
+                                                                      "Secondo Ponzio Pilato (1987)"
+                                                                  ]
+                                          },
+                          "tema":  "Cinema e Storia Romana",
+                          "categoria":  "Cinema, Storia e Cultura",
+                          "durata_totale_ore":  10,
+                          "difficolta":  "media",
+                          "immagine_copertina":  "https://images.unsplash.com/photo-1529260830199-42c24126f198?auto=format&fit=crop&w=900&q=80",
+                          "distanza_totale_km":  8.3,
+                          "periodo_consigliato":  "Primavera/Autunno, quando il percorso nel centro storico è più piacevole",
+                          "accessibilita":  "Percorso prevalentemente pedonale nel centro storico. Alcuni tratti dell'Aventino e del Campidoglio hanno salite, sampietrini e pavimentazioni irregolari.",
+                          "mappa_percorso":  {
+                                                 "polyline_encoded":  "",
+                                                 "colore_percorso":  "#9f2d3a",
+                                                 "stile_linea":  "solid"
+                                             },
+                          "consigli_pratici":  [
+                                                   "Indossare scarpe comode: il percorso include salite, sampietrini e attraversamenti nel centro storico.",
+                                                   "Prevedere una pausa pranzo tra Ghetto Ebraico, Campo de' Fiori e zona Teatro di Marcello.",
+                                                   "Portare acqua, soprattutto nella prima parte sull'Aventino e nelle tappe pomeridiane.",
+                                                   "Tenere a portata una mappa offline: alcune vie del centro sono strette e affollate.",
+                                                   "Rivedere o ripassare Nell'anno del Signore e In nome del Papa Re prima della passeggiata."
+                                               ],
+                          "sconsigliato":  [
+                                               "Piena estate nelle ore centrali",
+                                               "Giornate di pioggia intensa per sampietrini e salite"
+                                           ],
+                          "tappe":  [
+                                        {
+                                            "numero":  1,
+                                            "poi_id":  "buco_serratura_malta",
+                                            "orario_consigliato":  "09:30",
+                                            "momento_giornata":  "mattino",
+                                            "durata_visita_min":  25,
+                                            "coordinate":  [
+                                                               41.8831,
+                                                               12.4782
+                                                           ],
+                                            "nome":  "Buco della serratura dell'Ordine di Malta",
+                                            "descrizione_breve":  "Un punto d'avvio raccolto sull'Aventino, con San Pietro incorniciata dalla serratura.",
+                                            "indicazioni_arrivo":  "Raggiungere Piazza dei Cavalieri di Malta a piedi da Circo Massimo o Piramide; la zona è tranquilla ma leggermente in salita.",
+                                            "tipo_tappa":  "potere",
+                                            "marker":  {
+                                                           "icona":  "🗝️",
+                                                           "classe":  "marker-potere",
+                                                           "etichetta":  "Potere"
+                                                       },
+                                            "esperienza_culturale":  {
+                                                                         "atmosfera":  {
+                                                                                           "momento":  "mattino",
+                                                                                           "luce":  "Luce del mattino, chiara ma ancora morbida; ombre lunghe, aria trasparente.",
+                                                                                           "temperatura_stimata":  "Fresco piacevole, tipico mattino primaverile romano (intorno ai 15 °C, serve una giacca leggera).",
+                                                                                           "affollamento":  "Pochi gruppi e qualche curioso; clima raccolto, non caotico.",
+                                                                                           "emozione_target":  "Meraviglia silenziosa e rispetto: il Cuppolone incorniciato dal buco suscita stupore e fa sentire il peso del potere papale osservato da lontano.",
+                                                                                           "consiglio_fotografico":  "Tenere la fotocamera ben ferma davanti alla serratura per inquadrare la cupola senza perdere il profilo del portone."
+                                                                                       }
+                                                                     },
+                                            "storia":  "Il percorso si apre sull'Aventino, davanti al celebre buco della serratura dell'Ordine di Malta: una piccola soglia visiva che incornicia San Pietro e introduce subito il tema del potere papale.",
+                                            "curiosita":  "La vista del Cuppolone sembra un'inquadratura già pronta: prima di incontrare le statue parlanti, il visitatore guarda da lontano il centro simbolico del mondo che quelle voci popolari contestavano.",
+                                            "metadata":  {
+                                                             "accessibilita":  "gratuito, visibile dall'esterno",
+                                                             "orari_standard":  "24/7",
+                                                             "servizi":  [
+                                                                             "area panoramica",
+                                                                             "Giardino degli Aranci nelle vicinanze"
+                                                                         ]
+                                                         }
+                                        },
+                                        {
+                                            "numero":  2,
+                                            "poi_id":  "belvedere_luigi_magni",
+                                            "orario_consigliato":  "10:30",
+                                            "momento_giornata":  "mattino",
+                                            "durata_visita_min":  30,
+                                            "coordinate":  [
+                                                               41.8853,
+                                                               12.4809
+                                                           ],
+                                            "nome":  "Belvedere Luigi Magni",
+                                            "descrizione_breve":  "Nel Giardino degli Aranci, il belvedere dedicato al regista apre lo sguardo sulla città che ha raccontato nei suoi film.",
+                                            "indicazioni_arrivo":  "Dal Priorato di Malta si arriva in pochi minuti seguendo Via di Santa Sabina verso il Giardino degli Aranci.",
+                                            "tempo_spostamento_da_tappa_precedente":  {
+                                                                                          "a_piedi":  "5 min",
+                                                                                          "distanza_km":  0.35
+                                                                                      },
+                                            "tipo_tappa":  "cinema",
+                                            "marker":  {
+                                                           "icona":  "🎬",
+                                                           "classe":  "marker-cinema",
+                                                           "etichetta":  "Cinema"
+                                                       },
+                                            "esperienza_culturale":  {
+                                                                         "cinema":  {
+                                                                                        "titolo":  "Il luogo personale del regista",
+                                                                                        "film_collegati":  [
+                                                                                                               "Nell'anno del Signore",
+                                                                                                               "In nome del Papa Re"
+                                                                                                           ],
+                                                                                        "descrizione":  "Più che una semplice tappa panoramica, questo punto funziona come un cambio di sguardo: Roma viene osservata dall'alto, quasi prima dell'inizio del film. Da qui il percorso entra poi nei luoghi dove la sua storia diventa voce popolare, satira e conflitto."
+                                                                                    },
+                                                                         "atmosfera":  {
+                                                                                           "momento":  "mattino",
+                                                                                           "luce":  "Luce ancora brillante ma non dura, che illumina dolcemente la città dall'alto.",
+                                                                                           "temperatura_stimata":  "Sempre mite, tra fresco e tiepido, ideale per stare seduti all'aperto senza caldo eccessivo.",
+                                                                                           "affollamento":  "Moderato: turisti e romani che passeggiano, ma con ampi spazi per sedersi e guardare il panorama.",
+                                                                                           "emozione_target":  "Intimità e nostalgia: atmosfera calma e contemplativa, legata ai ricordi di Magni e Manfredi che qui parlavano di Roma e dei loro film.",
+                                                                                           "consiglio_fotografico":  "Usare il parapetto come linea guida per una foto panoramica verso il centro di Roma."
+                                                                                       }
+                                                                     },
+                                            "storia":  "Dal Priorato di Malta si raggiunge il Giardino degli Aranci, una terrazza aperta sui tetti di Roma e sull'ansa del Tevere. Qui il percorso rallenta e offre uno sguardo d'insieme sulla città prima di scendere verso la Roma papalina.",
+                                            "curiosita":  "Il belvedere è intitolato a Luigi Magni dal 2014; la memoria del regista si lega a un luogo di quiete, più raccolto rispetto alle piazze satiriche e giudiziarie che arriveranno dopo.",
+                                            "metadata":  {
+                                                             "accessibilita":  "gratuito, orari del giardino variabili",
+                                                             "orari_standard":  "Verificare gli orari del Parco Savello",
+                                                             "servizi":  [
+                                                                             "panchine",
+                                                                             "punto panoramico"
+                                                                         ]
+                                                         }
+                                        },
+                                        {
+                                            "numero":  3,
+                                            "poi_id":  "via_dei_cerchi",
+                                            "orario_consigliato":  "11:30",
+                                            "momento_giornata":  "mattino",
+                                            "durata_visita_min":  40,
+                                            "coordinate":  [
+                                                               41.8867,
+                                                               12.4841
+                                                           ],
+                                            "nome":  "Via dei Cerchi",
+                                            "descrizione_breve":  "Scendendo dall'Aventino si entra nella Roma antica e nel ricordo delle ultime esecuzioni dello Stato Pontificio.",
+                                            "indicazioni_arrivo":  "Dal Giardino degli Aranci scendere verso il Circo Massimo e proseguire in direzione di Via dei Cerchi.",
+                                            "tempo_spostamento_da_tappa_precedente":  {
+                                                                                          "a_piedi":  "12 min",
+                                                                                          "distanza_km":  0.85
+                                                                                      },
+                                            "tipo_tappa":  "giustizia",
+                                            "marker":  {
+                                                           "icona":  "⚖️",
+                                                           "classe":  "marker-giustizia",
+                                                           "etichetta":  "Giustizia"
+                                                       },
+                                            "esperienza_culturale":  {
+                                                                         "cinema":  {
+                                                                                        "titolo":  "La crisi del Papa Re",
+                                                                                        "film_collegati":  [
+                                                                                                               "In nome del Papa Re"
+                                                                                                           ],
+                                                                                        "descrizione":  "In nome del Papa Re riprende proprio questa tensione fra coscienza religiosa e repressione politica. La tappa serve quindi da passaggio narrativo: dalla bellezza dell'Aventino si entra nella macchina giudiziaria del Papa Re."
+                                                                                    },
+                                                                         "contesto_storico":  {
+                                                                                                  "periodo":  "1868",
+                                                                                                  "tema":  "Giustizia pontificia e repressione",
+                                                                                                  "descrizione":  "Il tragitto accosta miti e rovine dell'antichità, come Circo Massimo e Palatino, alla Roma ottocentesca delle carceri e del patibolo. Questa sovrapposizione rende visibile il contrasto fra grandezza monumentale e violenza del potere temporale."
+                                                                                              },
+                                                                         "atmosfera":  {
+                                                                                           "momento":  "fine mattina",
+                                                                                           "luce":  "Luce di tarda mattinata, più intensa, che mette in risalto l'ampiezza del Circo Massimo e del Palatino.",
+                                                                                           "temperatura_stimata":  "Ormai tiepido, si percepisce un calore gradevole ma non ancora afoso.",
+                                                                                           "affollamento":  "Piuttosto tranquillo su Via dei Cerchi, più passaggio di auto e gruppi che grande folla.",
+                                                                                           "emozione_target":  "Doppia emozione: da una parte grande respiro storico e mitico, dall'altra un senso di inquietudine e tristezza pensando all'esecuzione di Monti e Tognetti.",
+                                                                                           "consiglio_fotografico":  "Inquadrare Via dei Cerchi con il Circo Massimo per collegare Roma antica e Roma papalina."
+                                                                                       }
+                                                                     },
+                                            "storia":  "Scendendo dall'Aventino si passa accanto al Circo Massimo e al Palatino, fino a Via dei Cerchi. La strada introduce il lato più duro della Roma papalina: qui avvenne nel 1868 l'ultima esecuzione capitale dello Stato Pontificio, ai danni di Giuseppe Monti e Gaetano Tognetti.",
+                                            "curiosita":  "I condannati furono accompagnati al patibolo dalla confraternita dei frati neri incappucciati della vicina Chiesa di San Giovanni Decollato, presenza cupa che dà alla tappa un tono quasi processionale.",
+                                            "metadata":  {
+                                                             "accessibilita":  "gratuito, percorso su strada urbana",
+                                                             "orari_standard":  "24/7",
+                                                             "servizi":  [
+                                                                             "Circo Massimo",
+                                                                             "Bocca della Verità nelle vicinanze"
+                                                                         ]
+                                                         }
+                                        },
+                                        {
+                                            "numero":  4,
+                                            "poi_id":  "pausa_pranzo_ghetto_campo_fiori",
+                                            "orario_consigliato":  "12:30",
+                                            "momento_giornata":  "mezzogiorno",
+                                            "durata_visita_min":  75,
+                                            "coordinate":  [
+                                                               41.8941,
+                                                               12.4748
+                                                           ],
+                                            "nome":  "Pausa pranzo - Ghetto Ebraico / Campo de' Fiori",
+                                            "descrizione_breve":  "Una pausa nella romanità quotidiana, tra cucina, mercati, tavolini e voci del centro storico.",
+                                            "indicazioni_arrivo":  "Da Via dei Cerchi si può risalire verso il Ghetto Ebraico o Campo de' Fiori, scegliendo una sosta libera prima della ripresa pomeridiana in Campidoglio.",
+                                            "tempo_spostamento_da_tappa_precedente":  {
+                                                                                          "a_piedi":  "18 min",
+                                                                                          "distanza_km":  1.3
+                                                                                      },
+                                            "tipo_tappa":  "pausa_pranzo",
+                                            "marker":  {
+                                                           "icona":  "🍝",
+                                                           "classe":  "marker-pausa",
+                                                           "etichetta":  "Pausa pranzo"
+                                                       },
+                                            "esperienza_culturale":  {
+                                                                         "atmosfera":  {
+                                                                                           "momento":  "mezzogiorno",
+                                                                                           "luce":  "Luce piena di mezzogiorno, molto vivace, che esalta colori di bancarelle, insegne e palazzi.",
+                                                                                           "temperatura_stimata":  "Caldo piacevole, il punto più tiepido della giornata, ideale per mangiare all'aperto.",
+                                                                                           "affollamento":  "Molto affollato: mercati in attività, tavolini pieni, forti rumori di voci e di vita quotidiana.",
+                                                                                           "emozione_target":  "Gioia conviviale e concretezza: ci si immerge nella romanità più verace, tra cibo, odori, dialetto e una certa allegria rumorosa.",
+                                                                                           "consiglio_fotografico":  "Fotografare dettagli di mercati, insegne e tavolini senza perdere il ritmo vivo della pausa di mezzogiorno."
+                                                                                       }
+                                                                     },
+                                            "storia":  "La pausa pranzo è pensata tra Ghetto Ebraico e Campo de' Fiori, in una zona dove il percorso storico lascia spazio alla vita quotidiana: tavoli, mercati, dialetto, passanti e cucina romana.",
+                                            "curiosita":  "Un piatto come i rigatoni con la pajata richiama una romanità concreta e popolare, vicina al tono terreno con cui Magni raccontava la città e i suoi personaggi.",
+                                            "metadata":  {
+                                                             "accessibilita":  "area urbana con pavimentazioni irregolari e zone molto affollate",
+                                                             "orari_standard":  "fascia pranzo consigliata 12:30-13:45",
+                                                             "servizi":  [
+                                                                             "ristoranti",
+                                                                             "mercati",
+                                                                             "bar",
+                                                                             "fontanelle nelle vicinanze"
+                                                                         ]
+                                                         }
+                                        },
+                                        {
+                                            "numero":  5,
+                                            "poi_id":  "statua_marforio",
+                                            "orario_consigliato":  "14:00",
+                                            "momento_giornata":  "pomeriggio",
+                                            "durata_visita_min":  30,
+                                            "coordinate":  [
+                                                               41.8931,
+                                                               12.4824
+                                                           ],
+                                            "nome":  "Statua di Marforio",
+                                            "descrizione_breve":  "In Campidoglio entra in scena Marforio, interlocutore ideale di Pasquino e della satira urbana.",
+                                            "indicazioni_arrivo":  "Dopo la pausa pranzo, salire verso il Campidoglio e raggiungere l'area dei Musei Capitolini.",
+                                            "tempo_spostamento_da_tappa_precedente":  {
+                                                                                          "a_piedi":  "18 min",
+                                                                                          "distanza_km":  1.2
+                                                                                      },
+                                            "tipo_tappa":  "statua_parlante",
+                                            "marker":  {
+                                                           "icona":  "🗿",
+                                                           "classe":  "marker-statua",
+                                                           "etichetta":  "Statua parlante"
+                                                       },
+                                            "esperienza_culturale":  {
+                                                                         "statua_parlante":  {
+                                                                                                 "nome_popolare":  "Marforio",
+                                                                                                 "tema":  "Pasquinate e dialoghi satirici",
+                                                                                                 "descrizione":  "Marforio era spesso usato come interlocutore di Pasquino: le statue potevano costruire piccoli dialoghi anonimi, taglienti e teatrali. La pasquinata diventava così una scena pubblica, anche quando nasceva di nascosto.",
+                                                                                                 "epigramma":  "Marforio: I francesi son tutti ladri? Pasquino: Non tutti, ma Bona-parte!"
+                                                                                             },
+                                                                         "cinema":  {
+                                                                                        "titolo":  "La satira come lingua politica",
+                                                                                        "film_collegati":  [
+                                                                                                               "Nell'anno del Signore",
+                                                                                                               "In nome del popolo sovrano"
+                                                                                                           ],
+                                                                                        "descrizione":  "Questa tappa avvicina il visitatore alla lingua politica amata da Magni: battute secche, dissenso popolare e ironia come difesa contro la censura."
+                                                                                    },
+                                                                         "atmosfera":  {
+                                                                                           "momento":  "pomeriggio",
+                                                                                           "luce":  "Luce del primo pomeriggio, forte sulle facciate del Campidoglio, ma con zone d'ombra nelle scalinate.",
+                                                                                           "temperatura_stimata":  "Ancora tiepido, con un leggero calore che si sente salendo la scalinata.",
+                                                                                           "affollamento":  "Turistico ma non soffocante: gruppi che fotografano, guide che parlano, spazi comunque vivibili.",
+                                                                                           "emozione_target":  "Ironia pungente sullo sfondo della solennità: tra palazzi del potere e battute satiriche delle pasquinate, si avverte una tensione tra sacro, istituzionale e sberleffo popolare.",
+                                                                                           "consiglio_fotografico":  "Usare le scalinate e le quinte del Campidoglio per dare profondità alla tappa."
+                                                                                       }
+                                                                     },
+                                            "storia":  "Con Marforio inizia la parte dedicata alla Congrega degli Arguti. La salita al Campidoglio sposta il percorso dal panorama al cuore politico della città, dove la satira popolare si confrontava con il potere.",
+                                            "curiosita":  "Qui si colloca la celebre pasquinata antifrancese tra Marforio e Pasquino, giocata sul nome di Bonaparte e sul sospetto romano verso ogni potere imposto dall'alto.",
+                                            "metadata":  {
+                                                             "accessibilita":  "verificare accesso all'area museale",
+                                                             "orari_standard":  "Variabili per l'accesso ai Musei Capitolini",
+                                                             "servizi":  [
+                                                                             "musei",
+                                                                             "punti panoramici",
+                                                                             "bar nelle vicinanze"
+                                                                         ]
+                                                         }
+                                        },
+                                        {
+                                            "numero":  6,
+                                            "poi_id":  "statua_madama_lucrezia",
+                                            "orario_consigliato":  "14:45",
+                                            "momento_giornata":  "pomeriggio",
+                                            "durata_visita_min":  25,
+                                            "coordinate":  [
+                                                               41.8957,
+                                                               12.4824
+                                                           ],
+                                            "nome":  "Statua di Madama Lucrezia",
+                                            "descrizione_breve":  "Accanto a Palazzo Venezia, l'unica donna della Congrega degli Arguti osserva i palazzi del potere.",
+                                            "indicazioni_arrivo":  "Dal Campidoglio scendere verso Piazza Venezia e raggiungere l'area di Palazzo Venezia.",
+                                            "tempo_spostamento_da_tappa_precedente":  {
+                                                                                          "a_piedi":  "6 min",
+                                                                                          "distanza_km":  0.4
+                                                                                      },
+                                            "tipo_tappa":  "statua_parlante",
+                                            "marker":  {
+                                                           "icona":  "🗿",
+                                                           "classe":  "marker-statua",
+                                                           "etichetta":  "Statua parlante"
+                                                       },
+                                            "esperienza_culturale":  {
+                                                                         "statua_parlante":  {
+                                                                                                 "nome_popolare":  "Madama Lucrezia",
+                                                                                                 "tema":  "Aristocrazia e potere pontificio",
+                                                                                                 "descrizione":  "In questa tappa la voce di pietra prende di mira nobiltà, denaro e devozione pubblica. L'epigramma trasforma i cognomi illustri in una piccola accusa sociale.",
+                                                                                                 "epigramma":  "Chigi, Torlonia, Ruspoli e Cesarini... Colonna, Borghese, Doria e Aldobrandini... La bocca per la Chiesa, er core pé li quatrini."
+                                                                                             },
+                                                                         "cinema":  {
+                                                                                        "titolo":  "Il potere visto dal popolo",
+                                                                                        "film_collegati":  [
+                                                                                                               "In nome del Papa Re"
+                                                                                                           ],
+                                                                                        "descrizione":  "Il collegamento con Magni sta nello sguardo dal basso: il potere non viene spiegato con solennità, ma smontato attraverso il giudizio sarcastico della strada."
+                                                                                    },
+                                                                         "atmosfera":  {
+                                                                                           "momento":  "pomeriggio",
+                                                                                           "luce":  "Luce laterale fra palazzi alti, con contrasti tra zone molto illuminate e vicoli in ombra.",
+                                                                                           "temperatura_stimata":  "Caldo moderato, alleggerito da correnti d'aria nei vicoli.",
+                                                                                           "affollamento":  "Traffico piuttosto intenso, con auto, pedoni e gruppi turistici, ma la statua resta quasi appartata.",
+                                                                                           "emozione_target":  "Sospetto e disincanto: gli epigrammi sulla complicità tra aristocrazia e potere ecclesiastico creano un'aria di cinismo lucido e smaliziato.",
+                                                                                           "consiglio_fotografico":  "Scattare dettagli ravvicinati evitando il traffico di Piazza Venezia sullo sfondo."
+                                                                                       }
+                                                                     },
+                                            "storia":  "Accanto a Palazzo Venezia, Madama Lucrezia porta la satira dalle figure papali alle famiglie aristocratiche che gravitavano intorno al potere temporale.",
+                                            "curiosita":  "La tradizione la ricorda come l'unica donna della Congrega degli Arguti: meno loquace di Pasquino, ma capace di colpire con formule brevi e feroci.",
+                                            "metadata":  {
+                                                             "accessibilita":  "gratuito, area urbana trafficata",
+                                                             "orari_standard":  "24/7",
+                                                             "servizi":  [
+                                                                             "fermate bus",
+                                                                             "Piazza Venezia"
+                                                                         ]
+                                                         }
+                                        },
+                                        {
+                                            "numero":  7,
+                                            "poi_id":  "fontana_facchino",
+                                            "orario_consigliato":  "15:30",
+                                            "momento_giornata":  "pomeriggio",
+                                            "durata_visita_min":  25,
+                                            "coordinate":  [
+                                                               41.8985,
+                                                               12.4810
+                                                           ],
+                                            "nome":  "Fontana del Facchino",
+                                            "descrizione_breve":  "Su Via del Corso, la terza statua parlante si lega agli epigrammi nati nel cuore commerciale della città.",
+                                            "indicazioni_arrivo":  "Da Palazzo Venezia procedere lungo Via del Corso verso la chiesa di San Marcello.",
+                                            "tempo_spostamento_da_tappa_precedente":  {
+                                                                                          "a_piedi":  "7 min",
+                                                                                          "distanza_km":  0.5
+                                                                                      },
+                                            "tipo_tappa":  "fontana_parlante",
+                                            "marker":  {
+                                                           "icona":  "⛲",
+                                                           "classe":  "marker-fontana",
+                                                           "etichetta":  "Fontana parlante"
+                                                       },
+                                            "esperienza_culturale":  {
+                                                                         "statua_parlante":  {
+                                                                                                 "nome_popolare":  "Il Facchino",
+                                                                                                 "tema":  "Satira popolare in strada",
+                                                                                                 "descrizione":  "Il Facchino è una voce più laterale e nascosta rispetto a Pasquino. Proprio per questo rende bene l'idea di una satira disseminata nella città, non concentrata solo nei luoghi più celebri."
+                                                                                             },
+                                                                         "contesto_storico":  {
+                                                                                                  "periodo":  "Roma moderna e papalina",
+                                                                                                  "tema":  "Religiosità popolare",
+                                                                                                  "descrizione":  "La chiesa di San Marcello custodisce un crocifisso ligneo venerato in occasione di epidemie, inondazioni e sciagure. Il luogo lega quindi la paura collettiva, la devozione e la parola anonima della città."
+                                                                                              },
+                                                                         "atmosfera":  {
+                                                                                           "momento":  "pomeriggio",
+                                                                                           "luce":  "Luce urbana filtrata tra i palazzi, riflessa sulle vetrine di Via del Corso.",
+                                                                                           "temperatura_stimata":  "Tiepido tendente al caldo, percepito più forte per via dell'asfalto e dei palazzi.",
+                                                                                           "affollamento":  "Abbastanza affollato: via commerciale, passanti continui e fedeli che entrano ed escono dalla chiesa.",
+                                                                                           "emozione_target":  "Curiosità e un filo di mistero: la statua appare quasi nascosta, confidente silenziosa di epigrammi lasciati vicino a un luogo di culto molto frequentato e legato alle paure di pestilenze e sciagure.",
+                                                                                           "consiglio_fotografico":  "Usare un'inquadratura verticale per isolare la fontana dalla folla di Via del Corso."
+                                                                                       }
+                                                                     },
+                                            "storia":  "Su Via del Corso il percorso cambia scala: non più piazze monumentali, ma una strada trafficata dove una piccola fontana parlante si confonde con negozi, passanti e devozione quotidiana.",
+                                            "curiosita":  "La vicinanza alla chiesa di San Marcello rende la tappa ambigua e interessante: satira anonima e religiosità popolare si sfiorano nello stesso tratto urbano.",
+                                            "metadata":  {
+                                                             "accessibilita":  "gratuito, marciapiedi stretti",
+                                                             "orari_standard":  "24/7",
+                                                             "servizi":  [
+                                                                             "negozi",
+                                                                             "chiese",
+                                                                             "bar"
+                                                                         ]
+                                                         }
+                                        },
+                                        {
+                                            "numero":  8,
+                                            "poi_id":  "statua_abate_luigi",
+                                            "orario_consigliato":  "16:45",
+                                            "momento_giornata":  "pomeriggio",
+                                            "durata_visita_min":  30,
+                                            "coordinate":  [
+                                                               41.8957,
+                                                               12.4748
+                                                           ],
+                                            "nome":  "Statua de L'Abate Luigi",
+                                            "descrizione_breve":  "Una voce di pietra che si presenta da sola, fra epigrafe, memoria urbana e ironia popolare.",
+                                            "indicazioni_arrivo":  "Da Via del Corso raggiungere l'area di Corso Vittorio Emanuele II e Sant'Andrea della Valle.",
+                                            "tempo_spostamento_da_tappa_precedente":  {
+                                                                                          "a_piedi":  "12 min",
+                                                                                          "distanza_km":  0.8
+                                                                                      },
+                                            "tipo_tappa":  "statua_parlante",
+                                            "marker":  {
+                                                           "icona":  "🗿",
+                                                           "classe":  "marker-statua",
+                                                           "etichetta":  "Statua parlante"
+                                                       },
+                                            "esperienza_culturale":  {
+                                                                         "statua_parlante":  {
+                                                                                                 "nome_popolare":  "L'Abate Luigi",
+                                                                                                 "tema":  "Memoria delle pasquinate",
+                                                                                                 "descrizione":  "Il suo valore sta nel tono autobiografico dell'epigrafe. L'Abate Luigi non si limita a essere guardato: prende parola e si inserisce nella compagnia di Marforio e Pasquino.",
+                                                                                                 "epigramma":  "Fui dell'antica Roma un cittadino / ora Abate Luigi ognun mi chiama / conquistai con Marforio e con Pasquino / nelle satire urbane eterna fama / ebbi offese, disgrazie e sepoltura / ma qui vita novella e alfin sicura."
+                                                                                             },
+                                                                         "cinema":  {
+                                                                                        "titolo":  "Gli arguti in pietra",
+                                                                                        "film_collegati":  [
+                                                                                                               "Nell'anno del Signore"
+                                                                                                           ],
+                                                                                        "descrizione":  "La statua ha qualcosa di teatrale, quasi da personaggio che entra in scena con la propria battuta. È una qualità molto vicina alla scrittura di Magni, fatta di voci riconoscibili e ironia popolare."
+                                                                                    },
+                                                                         "atmosfera":  {
+                                                                                           "momento":  "tardo pomeriggio",
+                                                                                           "luce":  "Luce del tardo pomeriggio, più dorata, che ammorbidisce le facciate e crea un'atmosfera più calda.",
+                                                                                           "temperatura_stimata":  "Ancora gradevole, con inizio di lieve frescura all'ombra.",
+                                                                                           "affollamento":  "Flusso regolare ma non eccessivo: ci si può fermare a leggere l'epigrafe senza venir spinti dalla folla.",
+                                                                                           "emozione_target":  "Tenerezza ironica e resilienza: l'epigrafe che racconta offese e vita novella suscita empatia e un sorriso malinconico, tipicamente romano.",
+                                                                                           "consiglio_fotografico":  "Fotografare anche il basamento, perché l'iscrizione è parte essenziale della tappa."
+                                                                                       }
+                                                                     },
+                                            "storia":  "Accanto a Sant'Andrea della Valle, l'Abate Luigi porta nel percorso una statua che sembra già voler raccontare se stessa attraverso il proprio basamento.",
+                                            "curiosita":  "L'iscrizione parla in prima persona: non presenta solo un reperto antico, ma un personaggio urbano che rivendica offese, spostamenti e fama satirica.",
+                                            "metadata":  {
+                                                             "accessibilita":  "gratuito, area urbana",
+                                                             "orari_standard":  "24/7",
+                                                             "servizi":  [
+                                                                             "chiesa di Sant'Andrea della Valle",
+                                                                             "bar nelle vicinanze"
+                                                                         ]
+                                                         }
+                                        },
+                                        {
+                                            "numero":  9,
+                                            "poi_id":  "statua_pasquino",
+                                            "orario_consigliato":  "17:30",
+                                            "momento_giornata":  "tardo_pomeriggio",
+                                            "durata_visita_min":  35,
+                                            "coordinate":  [
+                                                               41.8973,
+                                                               12.4724
+                                                           ],
+                                            "nome":  "Statua di Pasquino",
+                                            "descrizione_breve":  "La più celebre delle statue parlanti, vicina a Piazza Navona e Campo de' Fiori, porta il cuore satirico del tour.",
+                                            "indicazioni_arrivo":  "Da Sant'Andrea della Valle raggiungere Piazza di Pasquino, a pochi minuti da Piazza Navona.",
+                                            "tempo_spostamento_da_tappa_precedente":  {
+                                                                                          "a_piedi":  "5 min",
+                                                                                          "distanza_km":  0.35
+                                                                                      },
+                                            "tipo_tappa":  "statua_parlante",
+                                            "marker":  {
+                                                           "icona":  "🗿",
+                                                           "classe":  "marker-statua",
+                                                           "etichetta":  "Statua parlante"
+                                                       },
+                                            "esperienza_culturale":  {
+                                                                         "statua_parlante":  {
+                                                                                                 "nome_popolare":  "Pasquino",
+                                                                                                 "tema":  "Pasquinate e censura",
+                                                                                                 "descrizione":  "Pasquino funziona come una bacheca politica della città: biglietti, versi e battute trasformavano un frammento antico in una voce collettiva.",
+                                                                                                 "epigramma":  "Dove sono i nostri cari romani? / Sono tutti con San Pietro... in vincoli."
+                                                                                             },
+                                                                         "cinema":  {
+                                                                                        "titolo":  "La battuta contro il potere",
+                                                                                        "film_collegati":  [
+                                                                                                               "Nell'anno del Signore"
+                                                                                                           ],
+                                                                                        "descrizione":  "Nell'anno del Signore usa questa tradizione per dare forma al doppio registro di Magni: tragedia politica e sarcasmo popolare nello stesso gesto. L'epigramma sui vincoli tiene insieme carceri, religione e denuncia del Papa Re."
+                                                                                    },
+                                                                         "atmosfera":  {
+                                                                                           "momento":  "tardo pomeriggio",
+                                                                                           "luce":  "Luce di golden hour che comincia, calda e radente, con riflessi sui palazzi e sulle pietre della statua.",
+                                                                                           "temperatura_stimata":  "Temperatura ancora mite ma più dolce, ideale per passeggiare senza caldo né freddo.",
+                                                                                           "affollamento":  "Molto animato: zona tra Campo de' Fiori e Piazza Navona, crocevia di turisti, locali e studenti.",
+                                                                                           "emozione_target":  "Ribellione arguta: gli epigrammi sul Papa Re e le carceri evocano indignazione, ma espressa con brillante sarcasmo; si sente la forza della voce del popolo.",
+                                                                                           "consiglio_fotografico":  "Scattare da vicino per leggere i fogli contemporanei e collegarli alla tradizione delle pasquinate."
+                                                                                       }
+                                                                     },
+                                            "storia":  "Pasquino è il centro satirico della passeggiata: vicino a Piazza Navona e Campo de' Fiori, raccoglie la tradizione più famosa delle voci anonime contro il potere.",
+                                            "curiosita":  "Da questa statua deriva il termine pasquinata, ancora oggi usato per indicare una satira pungente, spesso anonima, rivolta a figure pubbliche e autorità.",
+                                            "metadata":  {
+                                                             "accessibilita":  "gratuito, area pedonale o a traffico limitato",
+                                                             "orari_standard":  "24/7",
+                                                             "servizi":  [
+                                                                             "Piazza Navona",
+                                                                             "Campo de' Fiori",
+                                                                             "ristoranti"
+                                                                         ]
+                                                         }
+                                        },
+                                        {
+                                            "numero":  10,
+                                            "poi_id":  "fontana_babuino",
+                                            "orario_consigliato":  "18:30",
+                                            "momento_giornata":  "sera",
+                                            "durata_visita_min":  25,
+                                            "coordinate":  [
+                                                               41.9092,
+                                                               12.4792
+                                                           ],
+                                            "nome":  "Fontana del Babuino",
+                                            "descrizione_breve":  "Nel Tridente, la statua più recente dà nome alla strada e richiama il legame personale di Magni con Via del Babuino.",
+                                            "indicazioni_arrivo":  "Da Piazza di Pasquino risalire verso il Tridente passando per il centro storico, oppure avvicinarsi con i mezzi fino a Spagna.",
+                                            "tempo_spostamento_da_tappa_precedente":  {
+                                                                                          "a_piedi":  "25 min",
+                                                                                          "distanza_km":  1.7
+                                                                                      },
+                                            "tipo_tappa":  "fontana_parlante",
+                                            "marker":  {
+                                                           "icona":  "⛲",
+                                                           "classe":  "marker-fontana",
+                                                           "etichetta":  "Fontana parlante"
+                                                       },
+                                            "esperienza_culturale":  {
+                                                                         "statua_parlante":  {
+                                                                                                 "nome_popolare":  "Il Babuino",
+                                                                                                 "tema":  "Babbuinate",
+                                                                                                 "descrizione":  "Il Babuino è la voce più tarda del gruppo: meno solenne, più strana e quasi caricaturale. La sua forza sta proprio nel contrasto con la raffinatezza della strada."
+                                                                                             },
+                                                                         "cinema":  {
+                                                                                        "titolo":  "La via di Luigi Magni",
+                                                                                        "film_collegati":  [
+                                                                                                               "Trilogia romana di Luigi Magni"
+                                                                                                           ],
+                                                                                        "descrizione":  "Per Magni questa zona era anche biografica: abitava in Via del Babuino e chiamò il suo studio La Babbuinetta. La tappa trasforma quindi la geografia elegante del Tridente in un luogo personale e ironico, fino alla battuta con cui il regista riportava il prestigio del centro dentro il tono popolare del suo immaginario.",
+                                                                                        "citazione":  "Ma dove potevo abitare se non qui, al Tufello?"
+                                                                                    },
+                                                                         "atmosfera":  {
+                                                                                           "momento":  "sera",
+                                                                                           "luce":  "Luce quasi serale, calda e morbida, che avvolge le vetrine eleganti del Tridente.",
+                                                                                           "temperatura_stimata":  "Tiepido che inizia a scendere verso il fresco serale, ancora confortevole per il passeggio.",
+                                                                                           "affollamento":  "Abbastanza frequentata da chi va verso Piazza di Spagna o rientra dagli acquisti, ma con tratti più tranquilli.",
+                                                                                           "emozione_target":  "Familiarita ironica: sapere che qui abitava Magni e che chiamava lo studio La Babbuinetta crea un senso di casa, autoironia e affetto per una Roma un po' snob ma sempre autoironica.",
+                                                                                           "consiglio_fotografico":  "Usare la luce laterale della strada per evidenziare la fontana e il suo carattere grottesco."
+                                                                                       }
+                                                                     },
+                                            "storia":  "Nel Tridente, la Fontana del Babuino accompagna il percorso verso Piazza del Popolo e introduce una Roma più elegante, ma ancora attraversata da deformazione grottesca e ironia.",
+                                            "curiosita":  "La statua diede il nome a Via del Babuino e agli epigrammi detti babbuinate, variante locale della più ampia tradizione delle statue parlanti.",
+                                            "metadata":  {
+                                                             "accessibilita":  "gratuito, marciapiedi affollati",
+                                                             "orari_standard":  "24/7",
+                                                             "servizi":  [
+                                                                             "metro Spagna",
+                                                                             "negozi",
+                                                                             "bar"
+                                                                         ]
+                                                         }
+                                        },
+                                        {
+                                            "numero":  11,
+                                            "poi_id":  "piazza_del_popolo",
+                                            "orario_consigliato":  "19:00",
+                                            "momento_giornata":  "sera",
+                                            "durata_visita_min":  45,
+                                            "coordinate":  [
+                                                               41.9109,
+                                                               12.4764
+                                                           ],
+                                            "nome":  "Piazza del Popolo",
+                                            "descrizione_breve":  "Il percorso termina nel luogo dell'esecuzione di Targhini e Montanari, finale tragico di Nell'anno del Signore.",
+                                            "indicazioni_arrivo":  "Da Via del Babuino proseguire verso nord fino a Piazza del Popolo.",
+                                            "tempo_spostamento_da_tappa_precedente":  {
+                                                                                          "a_piedi":  "6 min",
+                                                                                          "distanza_km":  0.4
+                                                                                      },
+                                            "tipo_tappa":  "martirio",
+                                            "marker":  {
+                                                           "icona":  "⚖️",
+                                                           "classe":  "marker-finale",
+                                                           "etichetta":  "Finale"
+                                                       },
+                                            "esperienza_culturale":  {
+                                                                         "cinema":  {
+                                                                                        "titolo":  "Il finale di Nell'anno del Signore",
+                                                                                        "film_collegati":  [
+                                                                                                               "Nell'anno del Signore"
+                                                                                                           ],
+                                                                                        "descrizione":  "Nel film, la piazza diventa il punto in cui la storia smette di essere sfondo e si fa tragedia pubblica. Il finale di Nell'anno del Signore trasforma l'esecuzione in una condanna morale del Papa Re."
+                                                                                    },
+                                                                         "contesto_storico":  {
+                                                                                                  "periodo":  "1825",
+                                                                                                  "tema":  "Carbonari e repressione",
+                                                                                                  "descrizione":  "Nel 1825 Angelo Targhini e Leonida Montanari furono giustiziati in Piazza del Popolo. Considerati criminali impenitenti, vennero sepolti al Muro Torto, terra sconsacrata destinata a figure escluse dalla comunità religiosa; oggi una targa nella piazza li ricorda."
+                                                                                              },
+                                                                         "statua_parlante":  {
+                                                                                                 "nome_popolare":  "Pasquino",
+                                                                                                 "tema":  "Ultimo sberleffo",
+                                                                                                 "descrizione":  "La pasquinata conclusiva non racconta l'esecuzione: la giudica. Lo sberleffo contro Papa Leone XII chiude il tour con la voce anonima del popolo che sopravvive alla violenza del potere.",
+                                                                                                 "epigramma":  "Papa Leone, detto Della Genga, superbo, avaro, fottitor palese, di cui si disse non è rar che avvenga, Italo nacque ma morì francese."
+                                                                                             },
+                                                                         "atmosfera":  {
+                                                                                           "momento":  "sera",
+                                                                                           "luce":  "Luce del tramonto e dell'inizio sera: la piazza diventa scenografica, con il cielo che si fa blu e l'illuminazione artificiale che comincia a emergere.",
+                                                                                           "temperatura_stimata":  "Aria fresca e piacevole, tipica serata primaverile romana.",
+                                                                                           "affollamento":  "Piazza ampia con molte persone, ma la vastita dello spazio diluisce la sensazione di folla.",
+                                                                                           "emozione_target":  "Solennità e commozione: il ricordo del patibolo di Targhini e Montanari e dell'epitaffio feroce a Papa Leone XII mescola tragedia storica e rivincita morale del popolo, chiudendo il tour con un'emozione intensa e pensosa.",
+                                                                                           "consiglio_fotografico":  "Riprendere la piazza in campo largo, lasciando spazio alla direttrice verso il Muro Torto."
+                                                                                       }
+                                                                     },
+                                            "storia":  "Piazza del Popolo chiude il percorso con una scena ampia e solenne. Qui convergono il finale cinematografico, la memoria della repressione pontificia e l'ultima voce satirica di Pasquino.",
+                                            "curiosita":  "L'epitaffio contro Papa Leone XII usa il riferimento al mal francese, cioè la malattia sessualmente trasmissibile della sifilide, come insulto politico e corporeo: anche davanti al patibolo, la satira romana conserva il suo tono feroce.",
+                                            "metadata":  {
+                                                             "accessibilita":  "gratuito, grande area pedonale",
+                                                             "orari_standard":  "24/7",
+                                                             "servizi":  [
+                                                                             "metro Flaminio",
+                                                                             "taxi",
+                                                                             "bar",
+                                                                             "Villa Borghese nelle vicinanze"
+                                                                         ]
+                                                         }
+                                        }
+                                    ]
+                      }
+                  ]
+}
